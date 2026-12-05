@@ -10,12 +10,12 @@ catalogo-cine/
 ├── detalle.html        # Ficha dinámica cargada mediante el parámetro ?id= en la URL
 ├── sugerencias.html    # Formulario para proponer nuevas películas en tendencia
 ├── css/
-│   └── styles.css      # Hoja de estilos externa responsive (variables CSS, Flexbox y Grid)
+│   └── estilos.css     # Hoja de estilos externa responsive (Flexbox, Grid y media queries)
 ├── js/
 │   ├── catalogo.js     # Carga del JSON con fetch(), filtros y renderizado del catálogo
 │   ├── detalle.js      # Lectura de URLSearchParams y renderizado de la ficha individual
 │   └── formulario.js   # Validación en cliente y visualización de propuestas en sesión
-├── data/
+├── datos/
 │   └── peliculas.json  # Fuente de datos local del catálogo
 ├── img/                # Pósteres de las películas
 └── README.md           # Documentación del proyecto

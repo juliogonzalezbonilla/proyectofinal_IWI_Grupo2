@@ -1,16 +1,40 @@
-const formulario = document.getElementById("formulario-sugerencia");
-const mensajeFormulario = document.getElementById("mensaje-formulario");
-const listaPropuestas = document.getElementById("lista-propuestas");
-const textoVacio = document.getElementById("texto-vacio");
+const formulario = document.querySelector("#formulario-sugerencia");
+const campoTitulo = document.querySelector("#titulo");
+const campoAnio = document.querySelector("#anio");
+const campoGenero = document.querySelector("#genero");
+const mensajeFormulario = document.querySelector("#mensaje-formulario");
+const listaPropuestas = document.querySelector("#lista-propuestas");
+const textoVacio = document.querySelector("#texto-vacio");
+
+function mostrarMensaje(texto, tipo) {
+  mensajeFormulario.textContent = texto;
+  mensajeFormulario.setAttribute("class", `mensaje-formulario ${tipo}`);
+}
+
+function agregarPropuesta(titulo, anio, genero) {
+  const item = document.createElement("li");
+  item.setAttribute("class", "item-propuesta");
+
+  const etiquetaGenero = document.createElement("span");
+  etiquetaGenero.textContent = genero;
+
+  const cabecera = document.createElement("h3");
+  cabecera.textContent = `${titulo} (${anio})`;
+
+  item.appendChild(etiquetaGenero);
+  item.appendChild(cabecera);
+  listaPropuestas.appendChild(item);
+  textoVacio.hidden = true;
+}
 
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
 
-  const titulo = formulario.titulo.value.trim();
-  const anio = Number(formulario.anio.value);
-  const genero = formulario.genero.value;
+  const titulo = campoTitulo.value;
+  const anio = campoAnio.value;
+  const genero = campoGenero.value;
 
-  if (!titulo || !genero || !anio) {
+  if (titulo === "" || anio === "" || genero === "") {
     mostrarMensaje("Por favor, completa todos los campos obligatorios.", "error");
     return;
   }
@@ -20,28 +44,11 @@ formulario.addEventListener("submit", (evento) => {
     return;
   }
 
-  agregarPropuesta({titulo, anio, genero});
+  agregarPropuesta(titulo, anio, genero);
   mostrarMensaje(`Propuesta "${titulo}" registrada correctamente.`, "exito");
-  formulario.reset();
+
+  // Vacía los campos
+  campoTitulo.value = "";
+  campoAnio.value = "";
+  campoGenero.value = "";
 });
-
-function mostrarMensaje(texto, tipo) {
-  mensajeFormulario.textContent = texto;
-  mensajeFormulario.className = `mensaje-formulario ${tipo}`;
-}
-
-function agregarPropuesta({titulo, anio, genero}) {
-
-  const item = document.createElement("li");
-  item.className = "item-propuesta";
-
-  const cabecera = document.createElement("h3");
-  cabecera.textContent = `${titulo} (${anio})`;
-
-  const etiquetaGenero = document.createElement("span");
-  etiquetaGenero.textContent = genero;
-
-  item.append(etiquetaGenero, cabecera);
-  listaPropuestas.prepend(item);
-  textoVacio.hidden = true;
-}

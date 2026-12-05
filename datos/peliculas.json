@@ -8,7 +8,16 @@
     "duracion": "166 min",
     "puntuacion": 8.6,
     "poster": "img/dune_2.jpg",
-    "sinopsis": "Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia."
+    "sinopsis": "Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia.",
+    "rotten": 92,
+    "actores": [
+      "Timothée Chalamet",
+      "Zendaya",
+      "Rebecca Ferguson"
+    ],
+    "premios": [
+      "2025: 2 premios Oscar"
+    ]
   },
   {
     "id": 2,
@@ -19,7 +28,16 @@
     "duracion": "169 min",
     "puntuacion": 8.7,
     "poster": "img/interstellar.jpg",
-    "sinopsis": "Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para intentar asegurar la supervivencia de la humanidad."
+    "sinopsis": "Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para intentar asegurar la supervivencia de la humanidad.",
+    "rotten": 73,
+    "actores": [
+      "Matthew McConaughey",
+      "Anne Hathaway",
+      "Jessica Chastain"
+    ],
+    "premios": [
+      "2015: Oscar a los mejores efectos visuales"
+    ]
   },
   {
     "id": 3,
@@ -30,7 +48,16 @@
     "duracion": "180 min",
     "puntuacion": 8.3,
     "poster": "img/oppenheimer.jpg",
-    "sinopsis": "La historia del físico J. Robert Oppenheimer y su papel en el desarrollo de la bomba atómica durante la Segunda Guerra Mundial."
+    "sinopsis": "La historia del físico J. Robert Oppenheimer y su papel en el desarrollo de la bomba atómica durante la Segunda Guerra Mundial.",
+    "rotten": 93,
+    "actores": [
+      "Cillian Murphy",
+      "Emily Blunt",
+      "Robert Downey Jr."
+    ],
+    "premios": [
+      "2024: 7 premios Oscar, incluido mejor película"
+    ]
   },
   {
     "id": 4,
@@ -41,6 +68,531 @@
     "duracion": "140 min",
     "puntuacion": 8.6,
     "poster": "img/spiderman_ac_multi.jpg",
-    "sinopsis": "Miles Morales se embarca en una aventura a través del multiverso junto a Gwen Stacy y un nuevo equipo de Spider-Personas."
+    "sinopsis": "Miles Morales se embarca en una aventura a través del multiverso junto a Gwen Stacy y un nuevo equipo de Spider-Personas.",
+    "rotten": 95,
+    "actores": [
+      "Shameik Moore (voz original)",
+      "Hailee Steinfeld (voz original)",
+      "Oscar Isaac (voz original)"
+    ],
+    "premios": [
+      "2024: Premio Annie a la mejor película de animación"
+    ]
+  },
+  {
+    "id": 5,
+    "titulo": "Barbie",
+    "anio": 2023,
+    "genero": "Comedia",
+    "director": "Greta Gerwig",
+    "duracion": "114 min",
+    "puntuacion": 6.8,
+    "poster": "img/barbie.jpg",
+    "sinopsis": "Barbie abandona su mundo perfecto y viaja al mundo real junto a Ken, donde empieza a preguntarse quién es.",
+    "rotten": 88,
+    "actores": [
+      "Margot Robbie",
+      "Ryan Gosling",
+      "America Ferrera"
+    ],
+    "premios": [
+      "2024: Oscar a la mejor canción original"
+    ]
+  },
+  {
+    "id": 6,
+    "titulo": "Joker",
+    "anio": 2019,
+    "genero": "Drama",
+    "director": "Todd Phillips",
+    "duracion": "122 min",
+    "puntuacion": 8.3,
+    "poster": "img/joker.jpg",
+    "sinopsis": "Arthur Fleck, un cómico fracasado e ignorado por la sociedad, inicia una caída que lo convierte en el Joker.",
+    "rotten": 69,
+    "actores": [
+      "Joaquin Phoenix",
+      "Robert De Niro",
+      "Zazie Beetz"
+    ],
+    "premios": [
+      "2020: Oscar al mejor actor (Joaquin Phoenix)",
+      "2020: Oscar a la mejor banda sonora"
+    ]
+  },
+  {
+    "id": 7,
+    "titulo": "Del revés 2",
+    "anio": 2024,
+    "genero": "Animación",
+    "director": "Kelsey Mann",
+    "duracion": "96 min",
+    "puntuacion": 7.6,
+    "poster": "img/del_reves_2.jpg",
+    "sinopsis": "Riley llega a la adolescencia y en su mente aparecen nuevas emociones, como Ansiedad, que lo ponen todo patas arriba.",
+    "rotten": 91,
+    "actores": [
+      "Amy Poehler (voz original)",
+      "Maya Hawke (voz original)",
+      "Lewis Black (voz original)"
+    ],
+    "premios": []
+  },
+  {
+    "id": 8,
+    "titulo": "Deadpool y Lobezno",
+    "anio": 2024,
+    "genero": "Acción",
+    "director": "Shawn Levy",
+    "duracion": "128 min",
+    "puntuacion": 7.6,
+    "poster": "img/deadpool_lobezno.jpg",
+    "sinopsis": "Deadpool debe unir fuerzas con un Lobezno poco dispuesto a colaborar para salvar su universo.",
+    "rotten": 79,
+    "actores": [
+      "Ryan Reynolds",
+      "Hugh Jackman",
+      "Emma Corrin"
+    ],
+    "premios": []
+  },
+  {
+    "id": 9,
+    "titulo": "The Batman",
+    "anio": 2022,
+    "genero": "Acción",
+    "director": "Matt Reeves",
+    "duracion": "176 min",
+    "puntuacion": 7.8,
+    "poster": "img/the_batman.jpg",
+    "sinopsis": "Batman investiga a un asesino en serie que ataca a figuras poderosas de Gotham y destapa la corrupción de la ciudad.",
+    "rotten": 85,
+    "actores": [
+      "Robert Pattinson",
+      "Zoë Kravitz",
+      "Paul Dano"
+    ],
+    "premios": []
+  },
+  {
+    "id": 10,
+    "titulo": "Parásitos",
+    "anio": 2019,
+    "genero": "Thriller",
+    "director": "Bong Joon-ho",
+    "duracion": "132 min",
+    "puntuacion": 8.5,
+    "poster": "img/parasitos.jpg",
+    "sinopsis": "Una familia sin recursos se va infiltrando poco a poco en la casa de una familia rica, con consecuencias inesperadas.",
+    "rotten": 99,
+    "actores": [
+      "Song Kang-ho",
+      "Lee Sun-kyun",
+      "Cho Yeo-jeong"
+    ],
+    "premios": [
+      "2019: Palma de Oro en Cannes",
+      "2020: 4 premios Oscar, incluido mejor película"
+    ]
+  },
+  {
+    "id": 11,
+    "titulo": "Origen",
+    "anio": 2010,
+    "genero": "Ciencia Ficción",
+    "director": "Christopher Nolan",
+    "duracion": "148 min",
+    "puntuacion": 8.8,
+    "poster": "img/inception.jpg",
+    "sinopsis": "Un ladrón especializado en robar secretos a través de los sueños recibe el encargo de implantar una idea.",
+    "rotten": 87,
+    "actores": [
+      "Leonardo DiCaprio",
+      "Joseph Gordon-Levitt",
+      "Elliot Page"
+    ],
+    "premios": [
+      "2011: 4 premios Oscar"
+    ]
+  },
+  {
+    "id": 12,
+    "titulo": "Coco",
+    "anio": 2017,
+    "genero": "Animación",
+    "director": "Lee Unkrich",
+    "duracion": "105 min",
+    "puntuacion": 8.4,
+    "poster": "img/coco.jpg",
+    "sinopsis": "Miguel, un niño que sueña con ser músico, acaba en la Tierra de los Muertos y descubre la historia de su familia.",
+    "rotten": 97,
+    "actores": [
+      "Anthony Gonzalez (voz original)",
+      "Gael García Bernal (voz original)",
+      "Benjamin Bratt (voz original)"
+    ],
+    "premios": [
+      "2018: Oscar a la mejor película de animación",
+      "2018: Oscar a la mejor canción original"
+    ]
+  },
+  {
+    "id": 13,
+    "titulo": "El caballero oscuro",
+    "anio": 2008,
+    "genero": "Acción",
+    "director": "Christopher Nolan",
+    "duracion": "152 min",
+    "puntuacion": 9.0,
+    "poster": "img/el_caballero_oscuro.jpg",
+    "sinopsis": "Batman se enfrenta al Joker, un criminal que quiere sumir Gotham en el caos.",
+    "rotten": 94,
+    "actores": [
+      "Christian Bale",
+      "Heath Ledger",
+      "Aaron Eckhart"
+    ],
+    "premios": [
+      "2009: Oscar al mejor actor de reparto (Heath Ledger)",
+      "2009: Oscar a la mejor edición de sonido"
+    ]
+  },
+  {
+    "id": 14,
+    "titulo": "Pulp Fiction",
+    "anio": 1994,
+    "genero": "Thriller",
+    "director": "Quentin Tarantino",
+    "duracion": "154 min",
+    "puntuacion": 8.9,
+    "poster": "img/pulp_fiction.jpg",
+    "sinopsis": "Varias historias de delincuentes de Los Ángeles se cruzan de forma desordenada.",
+    "rotten": 92,
+    "actores": [
+      "John Travolta",
+      "Uma Thurman",
+      "Samuel L. Jackson"
+    ],
+    "premios": [
+      "1994: Palma de Oro en Cannes",
+      "1995: Oscar al mejor guion original"
+    ]
+  },
+  {
+    "id": 15,
+    "titulo": "Forrest Gump",
+    "anio": 1994,
+    "genero": "Drama",
+    "director": "Robert Zemeckis",
+    "duracion": "142 min",
+    "puntuacion": 8.8,
+    "poster": "img/forrest_gump.jpg",
+    "sinopsis": "Un hombre sencillo vive en primera persona varios momentos clave de la historia de Estados Unidos.",
+    "rotten": 75,
+    "actores": [
+      "Tom Hanks",
+      "Robin Wright",
+      "Gary Sinise"
+    ],
+    "premios": [
+      "1995: 6 premios Oscar, incluido mejor película"
+    ]
+  },
+  {
+    "id": 16,
+    "titulo": "El padrino",
+    "anio": 1972,
+    "genero": "Drama",
+    "director": "Francis Ford Coppola",
+    "duracion": "175 min",
+    "puntuacion": 9.2,
+    "poster": "img/el_padrino.jpg",
+    "sinopsis": "El hijo menor de una familia mafiosa acaba implicándose en los negocios de su padre.",
+    "rotten": 97,
+    "actores": [
+      "Marlon Brando",
+      "Al Pacino",
+      "James Caan"
+    ],
+    "premios": [
+      "1973: 3 premios Oscar, incluido mejor película"
+    ]
+  },
+  {
+    "id": 17,
+    "titulo": "Matrix",
+    "anio": 1999,
+    "genero": "Ciencia Ficción",
+    "director": "Lana y Lilly Wachowski",
+    "duracion": "136 min",
+    "puntuacion": 8.7,
+    "poster": "img/matrix.jpg",
+    "sinopsis": "Un programador descubre que el mundo que conoce es una simulación controlada por máquinas.",
+    "rotten": 83,
+    "actores": [
+      "Keanu Reeves",
+      "Laurence Fishburne",
+      "Carrie-Anne Moss"
+    ],
+    "premios": [
+      "2000: 4 premios Oscar"
+    ]
+  },
+  {
+    "id": 18,
+    "titulo": "Gladiator",
+    "anio": 2000,
+    "genero": "Acción",
+    "director": "Ridley Scott",
+    "duracion": "155 min",
+    "puntuacion": 8.5,
+    "poster": "img/gladiator.jpg",
+    "sinopsis": "Un general romano traicionado se convierte en gladiador y busca venganza.",
+    "rotten": 80,
+    "actores": [
+      "Russell Crowe",
+      "Joaquin Phoenix",
+      "Connie Nielsen"
+    ],
+    "premios": [
+      "2001: 5 premios Oscar, incluido mejor película"
+    ]
+  },
+  {
+    "id": 19,
+    "titulo": "Titanic",
+    "anio": 1997,
+    "genero": "Drama",
+    "director": "James Cameron",
+    "duracion": "195 min",
+    "puntuacion": 8.0,
+    "poster": "img/titanic.jpg",
+    "sinopsis": "Dos jóvenes de distinta clase social se enamoran a bordo del transatlántico Titanic.",
+    "rotten": 88,
+    "actores": [
+      "Leonardo DiCaprio",
+      "Kate Winslet",
+      "Billy Zane"
+    ],
+    "premios": [
+      "1998: 11 premios Oscar, incluido mejor película"
+    ]
+  },
+  {
+    "id": 20,
+    "titulo": "Avatar",
+    "anio": 2009,
+    "genero": "Ciencia Ficción",
+    "director": "James Cameron",
+    "duracion": "162 min",
+    "puntuacion": 7.9,
+    "poster": "img/avatar.jpg",
+    "sinopsis": "Un exmarine enviado al planeta Pandora debe elegir entre sus órdenes y el pueblo que lo habita.",
+    "rotten": 81,
+    "actores": [
+      "Sam Worthington",
+      "Zoe Saldaña",
+      "Sigourney Weaver"
+    ],
+    "premios": [
+      "2010: 3 premios Oscar"
+    ]
+  },
+  {
+    "id": 21,
+    "titulo": "Vengadores: Endgame",
+    "anio": 2019,
+    "genero": "Acción",
+    "director": "Anthony y Joe Russo",
+    "duracion": "181 min",
+    "puntuacion": 8.4,
+    "poster": "img/vengadores_endgame.jpg",
+    "sinopsis": "Los Vengadores supervivientes intentan revertir el desastre provocado por Thanos.",
+    "rotten": 94,
+    "actores": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Scarlett Johansson"
+    ],
+    "premios": []
+  },
+  {
+    "id": 22,
+    "titulo": "La La Land",
+    "anio": 2016,
+    "genero": "Musical",
+    "director": "Damien Chazelle",
+    "duracion": "128 min",
+    "puntuacion": 8.0,
+    "poster": "img/la_la_land.jpg",
+    "sinopsis": "Un pianista de jazz y una aspirante a actriz se enamoran mientras persiguen sus sueños.",
+    "rotten": 91,
+    "actores": [
+      "Ryan Gosling",
+      "Emma Stone",
+      "John Legend"
+    ],
+    "premios": [
+      "2017: 6 premios Oscar"
+    ]
+  },
+  {
+    "id": 23,
+    "titulo": "Whiplash",
+    "anio": 2014,
+    "genero": "Drama",
+    "director": "Damien Chazelle",
+    "duracion": "106 min",
+    "puntuacion": 8.5,
+    "poster": "img/whiplash.jpg",
+    "sinopsis": "Un joven batería se somete a las exigencias extremas de su profesor de música.",
+    "rotten": 94,
+    "actores": [
+      "Miles Teller",
+      "J. K. Simmons",
+      "Melissa Benoist"
+    ],
+    "premios": [
+      "2015: 3 premios Oscar"
+    ]
+  },
+  {
+    "id": 24,
+    "titulo": "Pobres criaturas",
+    "anio": 2023,
+    "genero": "Comedia",
+    "director": "Yorgos Lanthimos",
+    "duracion": "141 min",
+    "puntuacion": 7.8,
+    "poster": "img/pobres_criaturas.jpg",
+    "sinopsis": "Una joven devuelta a la vida por un científico emprende un viaje para descubrir el mundo.",
+    "rotten": 93,
+    "actores": [
+      "Emma Stone",
+      "Mark Ruffalo",
+      "Willem Dafoe"
+    ],
+    "premios": [
+      "2024: 4 premios Oscar"
+    ]
+  },
+  {
+    "id": 25,
+    "titulo": "Wicked",
+    "anio": 2024,
+    "genero": "Musical",
+    "director": "Jon M. Chu",
+    "duracion": "160 min",
+    "puntuacion": 7.4,
+    "poster": "img/wicked.jpg",
+    "sinopsis": "La historia de la amistad entre dos jóvenes que acabarán siendo las brujas de Oz.",
+    "rotten": 88,
+    "actores": [
+      "Cynthia Erivo",
+      "Ariana Grande",
+      "Jonathan Bailey"
+    ],
+    "premios": [
+      "2025: 2 premios Oscar"
+    ]
+  },
+  {
+    "id": 26,
+    "titulo": "Toy Story",
+    "anio": 1995,
+    "genero": "Animación",
+    "director": "John Lasseter",
+    "duracion": "81 min",
+    "puntuacion": 8.3,
+    "poster": "img/toy_story.jpg",
+    "sinopsis": "Los juguetes de un niño cobran vida y la llegada de uno nuevo provoca una rivalidad.",
+    "rotten": 100,
+    "actores": [
+      "Tom Hanks (voz original)",
+      "Tim Allen (voz original)",
+      "Don Rickles (voz original)"
+    ],
+    "premios": [
+      "1996: Oscar especial a John Lasseter"
+    ]
+  },
+  {
+    "id": 27,
+    "titulo": "El viaje de Chihiro",
+    "anio": 2001,
+    "genero": "Animación",
+    "director": "Hayao Miyazaki",
+    "duracion": "125 min",
+    "puntuacion": 8.6,
+    "poster": "img/el_viaje_de_chihiro.jpg",
+    "sinopsis": "Una niña queda atrapada en un mundo de espíritus y debe salvar a sus padres.",
+    "rotten": 96,
+    "actores": [
+      "Rumi Hiiragi (voz original)",
+      "Miyu Irino (voz original)",
+      "Mari Natsuki (voz original)"
+    ],
+    "premios": [
+      "2002: Oso de Oro en Berlín",
+      "2003: Oscar a la mejor película de animación"
+    ]
+  },
+  {
+    "id": 28,
+    "titulo": "Shrek",
+    "anio": 2001,
+    "genero": "Animación",
+    "director": "Andrew Adamson y Vicky Jenson",
+    "duracion": "90 min",
+    "puntuacion": 7.9,
+    "poster": "img/shrek.jpg",
+    "sinopsis": "Un ogro solitario debe rescatar a una princesa para recuperar la tranquilidad de su ciénaga.",
+    "rotten": 88,
+    "actores": [
+      "Mike Myers (voz original)",
+      "Eddie Murphy (voz original)",
+      "Cameron Diaz (voz original)"
+    ],
+    "premios": [
+      "2002: Oscar a la mejor película de animación"
+    ]
+  },
+  {
+    "id": 29,
+    "titulo": "Déjame salir",
+    "anio": 2017,
+    "genero": "Terror",
+    "director": "Jordan Peele",
+    "duracion": "104 min",
+    "puntuacion": 7.8,
+    "poster": "img/get_out.jpg",
+    "sinopsis": "Un joven visita a la familia de su novia y descubre que algo inquietante ocurre en la casa.",
+    "rotten": 98,
+    "actores": [
+      "Daniel Kaluuya",
+      "Allison Williams",
+      "Bradley Whitford"
+    ],
+    "premios": [
+      "2018: Oscar al mejor guion original"
+    ]
+  },
+  {
+    "id": 30,
+    "titulo": "El club de la lucha",
+    "anio": 1999,
+    "genero": "Drama",
+    "director": "David Fincher",
+    "duracion": "139 min",
+    "puntuacion": 8.8,
+    "poster": "img/el_club_de_la_lucha.jpg",
+    "sinopsis": "Un oficinista con insomnio funda un club de peleas clandestino junto a un vendedor de jabón.",
+    "rotten": 80,
+    "actores": [
+      "Brad Pitt",
+      "Edward Norton",
+      "Helena Bonham Carter"
+    ],
+    "premios": []
   }
 ]
