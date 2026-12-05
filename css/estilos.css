@@ -1,224 +1,184 @@
-:root {
-  --color-fondo: #0f1115;
-  --color-superficie: #181c24;
-  --color-borde: #2a3140;
-  --color-texto: #f3f4f6;
-  --color-texto-secundario: #a3adbf;
-  --color-acento: #e5a93c;
-  --color-acento-hover: #f2be5c;
-  --radio: 10px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* Estilos generales */
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0f1115;
+  color: #f3f4f6;
   line-height: 1.5;
-  display: flex;
-  flex-direction: column;
 }
 
 .contenedor {
-  width: min(1120px, 92%);
+  width: 92%;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 /* Cabecera y navegación */
 .cabecera {
-  background-color: var(--color-superficie);
-  border-bottom: 1px solid var(--color-borde);
-  padding: 1rem 0;
+  background-color: #181c24;
+  border-bottom: 1px solid #2a3140;
+  padding: 16px 0;
 }
 
 .cabecera-contenido {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .marca {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.35rem;
+  gap: 8px;
+  font-size: 22px;
   font-weight: bold;
-  color: var(--color-acento);
+  color: #e5a93c;
   text-decoration: none;
 }
 
 .marca-icono {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
+  width: 32px;
+  height: 32px;
 }
 
 .navegacion {
   display: flex;
-  gap: 1.25rem;
+  gap: 20px;
 }
 
 .navegacion a {
-  color: var(--color-texto-secundario);
+  color: #a3adbf;
   text-decoration: none;
   font-weight: bold;
 }
 
 .navegacion a:hover,
 .navegacion a.activo {
-  color: var(--color-texto);
+  color: #f3f4f6;
 }
 
 /* Introducción */
 .intro {
-  padding: 2.5rem 0 1.5rem;
+  padding: 40px 0 24px;
 }
 
-.intro h1 {
-  font-size: clamp(1.6rem, 2rem, 2.3rem);
-  margin-bottom: 0.6rem;
+h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 10px;
 }
 
 .intro p {
-  color: var(--color-texto-secundario);
+  color: #a3adbf;
   max-width: 700px;
 }
 
-/* Controles de búsqueda y filtro */
+/* Buscador y filtro */
 .controles {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
 .campo-control {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  flex: 1;
+  gap: 6px;
+  width: 50%;
 }
 
-.campo-control label {
-  font-size: 0.85rem;
-  color: var(--color-texto-secundario);
+.campo-control label,
+.contador,
+.meta {
+  font-size: 14px;
+  color: #a3adbf;
 }
 
 .campo-control input,
-.campo-control select {
-  background-color: var(--color-superficie);
-  color: var(--color-texto);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  padding: 0.7rem 0.9rem;
-  font-size: 0.95rem;
-}
-
-.contador {
-  font-size: 0.9rem;
-  color: var(--color-texto-secundario);
-  margin-bottom: 1.25rem;
+.campo-control select,
+.campo-formulario input,
+.campo-formulario select {
+  background-color: #181c24;
+  color: #f3f4f6;
+  border: 1px solid #2a3140;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 15px;
 }
 
 /* Cuadrícula y tarjetas */
 .cuadricula-peliculas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 3rem;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
 }
 
 .tarjeta-pelicula {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  background-color: #181c24;
+  border: 1px solid #2a3140;
+  border-radius: 10px;
 }
 
 .tarjeta-pelicula:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-acento);
+  border: 1px solid #e5a93c;
 }
 
 .tarjeta-pelicula img {
   width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  background-color: #232834;
+  border-radius: 10px 10px 0 0;
 }
 
 .tarjeta-cuerpo {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  flex: 1;
+  padding: 16px;
 }
 
 .tarjeta-cuerpo h2 {
-  font-size: 1.1rem;
+  font-size: 18px;
+  margin: 0;
 }
 
-.meta {
-  font-size: 0.85rem;
-  color: var(--color-texto-secundario);
+.boton-detalle,
+.boton-enviar {
+  background-color: #e5a93c;
+  color: #111111;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: bold;
 }
 
 .boton-detalle {
-  margin-top: auto;
-  display: inline-block;
+  display: block;
   text-align: center;
-  background-color: var(--color-acento);
-  color: #111;
   text-decoration: none;
-  font-weight: bold;
-  padding: 0.55rem 0.9rem;
-  border-radius: 6px;
 }
 
-.boton-detalle:hover {
-  background-color: var(--color-acento-hover);
+.boton-detalle:hover,
+.boton-enviar:hover {
+  background-color: #f2be5c;
 }
 
 .mensaje-estado {
-  grid-column: 1 / -1;
-  color: var(--color-texto-secundario);
-  padding: 2rem 0;
+  color: #a3adbf;
+  padding: 32px 0;
 }
 
 /* Pie de página */
 .pie-pagina {
-  border-top: 1px solid var(--color-borde);
-  padding: 1.25rem 0;
-  color: var(--color-texto-secundario);
-  font-size: 0.85rem;
+  border-top: 1px solid #2a3140;
+  padding: 8px 0;
+  color: #a3adbf;
+  font-size: 14px;
 }
 
-/* Adaptación a móvil */
-@media (max-width: 768px) {
-  .cabecera-contenido {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .controles {
-    flex-direction: column;
-  }
-}
-
-/* Página de detalle de película */
+/* Página de detalle */
 .enlace-volver {
   display: inline-block;
-  margin: 2rem 0 1.5rem;
-  color: var(--color-acento);
+  margin: 32px 0 24px;
+  color: #e5a93c;
   text-decoration: none;
   font-weight: bold;
 }
@@ -230,141 +190,74 @@ body {
 .ficha-detalle {
   display: grid;
   grid-template-columns: 300px 1fr;
-  gap: 2.5rem;
+  gap: 40px;
   align-items: start;
-  margin-bottom: 3.5rem;
+  margin-bottom: 56px;
 }
 
-.ficha-poster img {
+.ficha-poster {
   width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: var(--radio);
-  border: 1px solid var(--color-borde);
-  background-color: #232834;
+  border-radius: 10px;
 }
 
-.ficha-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+.ficha-info p {
+  color: #a3adbf;
 }
 
-.ficha-info h1 {
-  font-size: clamp(1.75rem, 2.25rem, 2.5rem);
-  line-height: 1.15;
+.ficha-info ul {
+  color: #a3adbf;
 }
 
-.bloque-texto h2 {
-  font-size: 1rem;
-  margin-bottom: 0.4rem;
-  color: var(--color-texto);
+.ficha-info h2 {
+  font-size: 16px;
+  margin-bottom: 0;
 }
 
-.bloque-texto p {
-  color: var(--color-texto-secundario);
-}
-
-.ficha-datos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-borde);
-}
-
-.ficha-datos dt {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  color: var(--color-texto-secundario);
-}
-
-.ficha-datos dd {
-  font-weight: bold;
-  margin-top: 0.2rem;
-}
-
-@media (max-width: 768px) {
-  .ficha-detalle {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .ficha-poster {
-    max-width: 280px;
-  }
-}
-
-/* Página de sugerencias de películas */
+/* Página de propuestas */
 .layout-sugerencias {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 2rem;
-  align-items: start;
-  margin-bottom: 3.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 56px;
 }
 
 .formulario,
 .panel-propuestas {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio);
-  padding: 1.5rem;
+  background-color: #181c24;
+  border: 1px solid #2a3140;
+  border-radius: 10px;
+  padding: 24px;
 }
 
-.formulario {
+.formulario,
+.campo-formulario {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 8px;
 }
 
 .fila-doble {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.campo-formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  gap: 16px;
 }
 
 .campo-formulario label {
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: bold;
 }
 
 .campo-formulario input,
 .campo-formulario select {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  border: 1px solid var(--color-borde);
-  border-radius: 6px;
-  padding: 0.7rem 0.85rem;
-  font-family: inherit;
-  font-size: 0.95rem;
+  background-color: #0f1115;
 }
 
 .boton-enviar {
-  align-self: flex-start;
-  background-color: var(--color-acento);
-  color: #111;
-  border: none;
-  border-radius: 6px;
-  padding: 0.7rem 1.4rem;
-  font-size: 0.95rem;
-  font-weight: bold;
   cursor: pointer;
 }
 
-.boton-enviar:hover {
-  background-color: var(--color-acento-hover);
-}
-
 .mensaje-formulario {
-  font-size: 0.9rem;
-  min-height: 1.2rem;
+  font-size: 14px;
 }
 
 .mensaje-formulario.error {
@@ -376,44 +269,62 @@ body {
 }
 
 .panel-propuestas h2 {
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
+  font-size: 18px;
+  margin-top: 0;
 }
 
 .lista-propuestas {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 1rem;
+  list-style-type: none;
+  padding: 0;
 }
 
 .item-propuesta {
-  background-color: var(--color-fondo);
-  border: 1px solid var(--color-borde);
+  background-color: #0f1115;
+  border: 1px solid #2a3140;
   border-radius: 8px;
-  padding: 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  padding: 14px;
+  margin-bottom: 16px;
 }
 
 .item-propuesta h3 {
-  font-size: 1rem;
+  font-size: 16px;
+  margin: 6px 0 0;
 }
 
-.item-propuesta p {
-  font-size: 0.88rem;
-  color: var(--color-texto-secundario);
-}
+/* Pantallas medianas y tablets */
+@media screen and (max-width: 780px) {
+  .cuadricula-peliculas {
+    grid-template-columns: 1fr 1fr;
+  }
 
-@media (max-width: 768px) {
+  .cabecera-contenido,
+  .controles {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .campo-control {
+    width: 100%;
+  }
+
+  .ficha-detalle,
   .layout-sugerencias,
   .fila-doble {
     grid-template-columns: 1fr;
   }
 
-  .boton-enviar {
-    width: 100%;
+  .ficha-poster {
+    max-width: 280px;
+  }
+}
+
+/* Móviles */
+@media screen and (max-width: 480px) {
+  .cuadricula-peliculas {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 26px;
   }
 }

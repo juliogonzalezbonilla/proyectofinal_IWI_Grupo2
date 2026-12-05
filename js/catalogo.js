@@ -1,10 +1,11 @@
-const listaPeliculas = document.getElementById("lista-peliculas");
-const buscador = document.getElementById("buscador");
-const filtroGenero = document.getElementById("filtro-genero");
-const contadorResultados = document.getElementById("contador-resultados");
+const listaPeliculas = document.querySelector("#lista-peliculas");
+const buscador = document.querySelector("#buscador");
+const filtroGenero = document.querySelector("#filtro-genero");
+const contadorResultados = document.querySelector("#contador-resultados");
 
 let peliculas = [];
 
+// Pide el JSON y, si todo va bien, pinta el catálogo
 async function cargarPeliculas() {
   try {
     const respuesta = await fetch("datos/peliculas.json");
@@ -14,69 +15,114 @@ async function cargarPeliculas() {
     }
 
     peliculas = await respuesta.json();
-    cargarGeneros(peliculas);
-    renderizarPeliculas(peliculas);
+    cargarGeneros();
+    mostrarPeliculas(peliculas);
   } catch (error) {
-    listaPeliculas.innerHTML = `
-      <p class="mensaje-estado">
-        Error al cargar el catálogo. Asegúrate de abrir la web desde un servidor local.
-      </p>
-    `;
-    console.error(error);
+    mostrarEstado("Error al cargar el catálogo. Asegúrate de abrir la web desde un servidor local.");
+    console.log(error);
   }
 }
 
-function cargarGeneros(lista) {
-  const generosUnicos = [...new Set(lista.map((pelicula) => pelicula.genero))];
+// Añade al desplegable cada género una sola vez
+function cargarGeneros() {
+  const generos = [];
 
-  generosUnicos.forEach((genero) => {
-    const opcion = document.createElement("option");
-    opcion.value = genero;
-    opcion.textContent = genero;
-    filtroGenero.appendChild(opcion);
-  });
+  for (const pelicula of peliculas) {
+    let repetido = false;
+
+    for (const genero of generos) {
+      if (genero === pelicula.genero) {
+        repetido = true;
+      }
+    }
+
+    if (!repetido) {
+      generos.push(pelicula.genero);
+
+      const opcion = document.createElement("option");
+      opcion.setAttribute("value", pelicula.genero);
+      opcion.textContent = pelicula.genero;
+      filtroGenero.appendChild(opcion);
+    }
+  }
 }
 
-function renderizarPeliculas(lista) {
+function mostrarEstado(texto) {
+  listaPeliculas.textContent = ""; // vacía la lista
+
+  const mensaje = document.createElement("p");
+  mensaje.setAttribute("class", "mensaje-estado");
+  mensaje.textContent = texto;
+  listaPeliculas.appendChild(mensaje);
+}
+
+// Crea los elementos de una película
+function crearTarjeta(pelicula) {
+  const tarjeta = document.createElement("article");
+  tarjeta.setAttribute("class", "tarjeta-pelicula");
+
+  const poster = document.createElement("img");
+  poster.src = pelicula.poster;
+  poster.setAttribute("alt", `Póster de ${pelicula.titulo}`);
+
+  const cuerpo = document.createElement("div");
+  cuerpo.setAttribute("class", "tarjeta-cuerpo");
+
+  const titulo = document.createElement("h2");
+  titulo.textContent = pelicula.titulo;
+
+  const datos = document.createElement("p");
+  datos.setAttribute("class", "meta");
+  datos.textContent = `${pelicula.anio} · ${pelicula.genero} · ★ ${pelicula.puntuacion}`;
+
+  const enlace = document.createElement("a");
+  enlace.href = `detalle.html?id=${pelicula.id}`;
+  enlace.setAttribute("class", "boton-detalle");
+  enlace.textContent = "Ver ficha";
+
+  cuerpo.appendChild(titulo);
+  cuerpo.appendChild(datos);
+  cuerpo.appendChild(enlace);
+  tarjeta.appendChild(poster);
+  tarjeta.appendChild(cuerpo);
+
+  return tarjeta;
+}
+
+function mostrarPeliculas(lista) {
   contadorResultados.textContent = `Mostrando ${lista.length} de ${peliculas.length} películas`;
 
   if (lista.length === 0) {
-    listaPeliculas.innerHTML = `<p class="mensaje-estado">No se encontraron películas con esos filtros.</p>`;
+    mostrarEstado("No se encontraron películas con esos filtros.");
     return;
   }
 
-  listaPeliculas.innerHTML = lista
-    .map(
-      (pelicula) => `
-        <article class="tarjeta-pelicula">
-          <img src="${pelicula.poster}" alt="Póster de ${pelicula.titulo}" loading="lazy">
-          <div class="tarjeta-cuerpo">
-            <h2>${pelicula.titulo}</h2>
-            <p class="meta">${pelicula.anio} &middot; ${pelicula.genero} &middot; ★ ${pelicula.puntuacion}</p>
-            <a href="detalle.html?id=${pelicula.id}" class="boton-detalle">Ver ficha</a>
-          </div>
-        </article>
-      `
-    )
-    .join("");
+  listaPeliculas.textContent = "";
+
+  for (const pelicula of lista) {
+    listaPeliculas.appendChild(crearTarjeta(pelicula));
+  }
 }
 
 function aplicarFiltros() {
-  const texto = buscador.value.trim().toLowerCase();
-  const generoSeleccionado = filtroGenero.value;
+  // toLowerCase e includes no salen en los apuntes: hacen falta para el buscador
+  const texto = buscador.value.toLowerCase();
+  const generoElegido = filtroGenero.value;
+  const filtradas = [];
 
-  const filtradas = peliculas.filter((pelicula) => {
+  for (const pelicula of peliculas) {
     const coincideTitulo = pelicula.titulo.toLowerCase().includes(texto);
-    const coincideGenero =
-      generoSeleccionado === "todos" || pelicula.genero === generoSeleccionado;
+    const coincideGenero = generoElegido === "todos" || pelicula.genero === generoElegido;
 
-    return coincideTitulo && coincideGenero;
-  });
+    if (coincideTitulo && coincideGenero) {
+      filtradas.push(pelicula);
+    }
+  }
 
-  renderizarPeliculas(filtradas);
+  mostrarPeliculas(filtradas);
 }
 
 buscador.addEventListener("input", aplicarFiltros);
-filtroGenero.addEventListener("change", aplicarFiltros);
+filtroGenero.addEventListener("input", aplicarFiltros);
 
 cargarPeliculas();
