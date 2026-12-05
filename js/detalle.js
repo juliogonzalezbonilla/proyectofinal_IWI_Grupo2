@@ -26,7 +26,50 @@ function mostrarMensaje(texto) {
   mensaje.setAttribute("class", "mensaje-estado");
 }
 
-function mostrarDetalle(pelicula) {
+// Muestra hasta 4 películas del mismo género (usa el mismo JSON, sin pedir nada más)
+function mostrarRelacionadas(pelicula, todas) {
+  const relacionadas = [];
+
+  for (const otra of todas) {
+    if (otra.genero === pelicula.genero && otra.id !== pelicula.id && relacionadas.length < 4) {
+      relacionadas.push(otra);
+    }
+  }
+
+  if (relacionadas.length === 0) {
+    return;
+  }
+
+  const seccion = document.createElement("section");
+  seccion.setAttribute("class", "relacionadas");
+  crearTexto("h2", `Más películas de ${pelicula.genero}`, seccion);
+
+  const lista = document.createElement("div");
+  lista.setAttribute("class", "lista-relacionadas");
+
+  for (const otra of relacionadas) {
+    const enlace = document.createElement("a");
+    enlace.href = `detalle.html?id=${otra.id}`;
+    enlace.setAttribute("class", "relacionada");
+
+    const poster = document.createElement("img");
+    poster.src = otra.poster;
+    poster.setAttribute("alt", `Póster de ${otra.titulo}`);
+    poster.setAttribute("loading", "lazy");
+
+    const nombre = document.createElement("span");
+    nombre.textContent = otra.titulo;
+
+    enlace.appendChild(poster);
+    enlace.appendChild(nombre);
+    lista.appendChild(enlace);
+  }
+
+  seccion.appendChild(lista);
+  contenedorDetalle.appendChild(seccion);
+}
+
+function mostrarDetalle(pelicula, todas) {
   contenedorDetalle.textContent = "";
 
   const ficha = document.createElement("article");
@@ -57,11 +100,17 @@ function mostrarDetalle(pelicula) {
     crearLista("Premios destacados", pelicula.premios, info);
   }
 
-  crearLista("Valoraciones", [`IMDb: ${pelicula.puntuacion} / 10`, `Rotten Tomatoes: ${pelicula.rotten} % de críticas positivas`], info);
+  crearTexto("h2", "Valoraciones", info);
+  const valoraciones = document.createElement("div");
+  valoraciones.setAttribute("class", "valoraciones");
+  crearTexto("span", `★ IMDb ${pelicula.puntuacion} / 10`, valoraciones);
+  crearTexto("span", `Rotten Tomatoes ${pelicula.rotten} %`, valoraciones);
+  info.appendChild(valoraciones);
 
   ficha.appendChild(poster);
   ficha.appendChild(info);
   contenedorDetalle.appendChild(ficha);
+  mostrarRelacionadas(pelicula, todas);
 }
 
 async function cargarDetalle() {
@@ -78,7 +127,7 @@ async function cargarDetalle() {
     const respuesta = await fetch("datos/peliculas.json");
 
     if (!respuesta.ok) {
-      throw new Error("No se pudo cargar el catálogo.");
+      throw new Error(`Error HTTP: ${respuesta.status}`);
     }
 
     const peliculas = await respuesta.json();
@@ -87,7 +136,7 @@ async function cargarDetalle() {
       // `${pelicula.id}` convierte el número en texto para poder comparar
       if (`${pelicula.id}` === idPedido) {
         document.querySelector("title").textContent = `${pelicula.titulo} | CinePulse`;
-        mostrarDetalle(pelicula);
+        mostrarDetalle(pelicula, peliculas);
         return;
       }
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proponer película | CinePulse</title>
+  <title>Recomienda una película | CinePulse</title>
   <link rel="icon" type="image/png" href="img/logo.jpg">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/formulario.js" defer></script>
@@ -11,16 +11,44 @@
 <body>
   <header class="cabecera">
     <div class="contenedor cabecera-contenido">
+      <details class="menu-principal">
+        <summary class="boton-menu" aria-label="Menú de navegación">
+          <span></span>
+          <span></span>
+          <span></span>
+        </summary>
+        <nav class="navegacion" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="sugerencias.html" class="activo">Recomienda una película</a>
+        </nav>
+      </details>
+
       <a href="index.html" class="marca">
         <img src="img/logo.jpg" alt="Logo de CinePulse" class="marca-icono">
         CinePulse
       </a>
-      <nav class="navegacion">
-        <a href="index.html">Catálogo</a>
-        <a href="sugerencias.html" class="activo">Proponer película</a>
-      </nav>
+
+      <details class="menu-usuario">
+        <summary class="boton-usuario" aria-label="Opciones de usuario">
+          <span class="icono-usuario" aria-hidden="true">
+            <span class="usuario-cabeza"></span>
+            <span class="usuario-cuerpo"></span>
+          </span>
+        </summary>
+        <div class="opciones-usuario">
+          <button type="button">Iniciar sesión</button>
+          <button type="button">Registrarse</button>
+        </div>
+      </details>
     </div>
   </header>
+
+  <aside class="barra-novedades">
+    <div class="contenedor">
+      <p>¡Regístrate para no perderte ninguna novedad!</p>
+    </div>
+  </aside>
 
   <main class="contenedor">
     <section class="intro">
@@ -35,13 +63,13 @@
       <form id="formulario-sugerencia" class="formulario">
         <div class="campo-formulario">
           <label for="titulo">Título de la película *</label>
-          <input type="text" id="titulo" name="titulo" placeholder="Ej. Pobres criaturas" required>
+          <input type="text" id="titulo" name="titulo" placeholder="Ej. Pobres criaturas" minlength="2" required>
         </div>
 
         <div class="fila-doble">
           <div class="campo-formulario">
             <label for="anio">Año de estreno *</label>
-            <input type="number" id="anio" name="anio" placeholder="Ej. 2023" required>
+            <input type="number" id="anio" name="anio" placeholder="Ej. 2023" min="1900" max="2026" required>
           </div>
 
           <div class="campo-formulario">
@@ -58,7 +86,7 @@
           </div>
         </div>
 
-        <p id="mensaje-formulario" class="mensaje-formulario"></p>
+        <p id="mensaje-formulario" class="mensaje-formulario" aria-live="polite"></p>
 
         <button type="submit" class="boton-enviar">Enviar propuesta</button>
       </form>
@@ -74,6 +102,11 @@
   <footer class="pie-pagina">
     <div class="contenedor">
       <p>CinePulse — Catálogo de cine basado en tendencias de Internet.</p>
+      <div class="botones-pie">
+        <button type="button">Aviso legal</button>
+        <button type="button">Políticas de privacidad</button>
+        <button type="button">Cookies</button>
+      </div>
     </div>
   </footer>
 </body>

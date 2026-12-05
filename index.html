@@ -3,58 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CinePulse | Películas con más tráfico en Internet</title>
+  <title>Inicio | CinePulse</title>
   <link rel="icon" type="image/png" href="img/logo.jpg">
   <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/catalogo.js" defer></script>
+  <script src="js/inicio.js" defer></script>
 </head>
 <body>
   <header class="cabecera">
     <div class="contenedor cabecera-contenido">
+      <details class="menu-principal">
+        <summary class="boton-menu" aria-label="Menú de navegación">
+          <span></span>
+          <span></span>
+          <span></span>
+        </summary>
+        <nav class="navegacion" aria-label="Navegación principal">
+          <a href="index.html" class="activo">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+          <a href="sugerencias.html">Recomienda una película</a>
+        </nav>
+      </details>
+
       <a href="index.html" class="marca">
         <img src="img/logo.jpg" alt="Logo de CinePulse" class="marca-icono">
         CinePulse
       </a>
-      <nav class="navegacion">
-        <a href="index.html" class="activo">Catálogo</a>
-        <a href="sugerencias.html">Proponer película</a>
-      </nav>
+
+      <details class="menu-usuario">
+        <summary class="boton-usuario" aria-label="Opciones de usuario">
+          <span class="icono-usuario" aria-hidden="true">
+            <span class="usuario-cabeza"></span>
+            <span class="usuario-cuerpo"></span>
+          </span>
+        </summary>
+        <div class="opciones-usuario">
+          <button type="button">Iniciar sesión</button>
+          <button type="button">Registrarse</button>
+        </div>
+      </details>
     </div>
   </header>
 
+  <aside class="barra-novedades">
+    <div class="contenedor">
+      <p>¡Regístrate para no perderte ninguna novedad!</p>
+    </div>
+  </aside>
+
   <main class="contenedor">
     <section class="intro">
-      <h1>Películas que dominan la conversación en Internet</h1>
-      <p>
-        Explora los títulos con mayor volumen de búsquedas y debates recurrentes en la red.
-        Filtra por género o busca directamente por título.
-      </p>
+      <h1>Descubre CinePulse</h1>
+      <p>Una película destacada de cada género para encontrar tu próxima historia favorita.</p>
     </section>
 
-    <section class="controles">
-      <div class="campo-control">
-        <label for="buscador">Buscar título</label>
-        <input type="search" id="buscador" placeholder="Ej. Interstellar, Dune...">
-      </div>
-
-      <div class="campo-control">
-        <label for="filtro-genero">Filtrar por género</label>
-        <select id="filtro-genero">
-          <option value="todos">Todos los géneros</option>
-        </select>
+    <section aria-labelledby="titulo-destacadas">
+      <h2 id="titulo-destacadas">Una película para cada género</h2>
+      <div id="peliculas-destacadas" class="cuadricula-peliculas">
+        <p class="mensaje-estado">Cargando películas...</p>
       </div>
     </section>
 
-    <p id="contador-resultados" class="contador"></p>
-
-    <section id="lista-peliculas" class="cuadricula-peliculas">
-      <p class="mensaje-estado">Cargando catálogo...</p>
-    </section>
+    <a href="catalogo.html" class="boton-detalle boton-ver-mas">Ver más</a>
   </main>
 
   <footer class="pie-pagina">
     <div class="contenedor">
       <p>CinePulse — Catálogo de cine basado en tendencias de Internet.</p>
+      <div class="botones-pie">
+        <button type="button">Aviso legal</button>
+        <button type="button">Políticas de privacidad</button>
+        <button type="button">Cookies</button>
+      </div>
     </div>
   </footer>
 </body>
