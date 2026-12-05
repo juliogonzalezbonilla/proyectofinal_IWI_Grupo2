@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proponer película | CinePulse</title>
+  <link rel="icon" type="image/png" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-contenido">
+      <a href="index.html" class="marca">
+        <img src="img/logo.jpg" class="marca-icono">
+        CinePulse
+      </a>
+      <nav class="navegacion">
+        <a href="index.html">Catálogo</a>
+        <a href="sugerencias.html" class="activo">Proponer película</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="intro">
+      <h1>Proponer una película en tendencia</h1>
+      <p>
+        ¿Conoces algún título que esté generando mucho tráfico en redes, foros o buscadores?
+        Envía tu propuesta para incorporarla al catálogo.
+      </p>
+    </section>
+
+    <section class="layout-sugerencias">
+      <form id="formulario-sugerencia" class="formulario">
+        <div class="campo-formulario">
+          <label for="titulo">Título de la película *</label>
+          <input type="text" id="titulo" name="titulo" placeholder="Ej. Pobres criaturas" required>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo-formulario">
+            <label for="anio">Año de estreno *</label>
+            <input type="number" id="anio" name="anio" min="1900" max="2026" placeholder="Ej. 2023" required>
+          </div>
+
+          <div class="campo-formulario">
+            <label for="genero">Género *</label>
+            <select id="genero" name="genero" required>
+              <option value="">Selecciona un género</option>
+              <option value="Ciencia Ficción">Ciencia Ficción</option>
+              <option value="Drama">Drama</option>
+              <option value="Animación">Animación</option>
+              <option value="Thriller">Thriller</option>
+              <option value="Acción">Acción</option>
+              <option value="Comedia">Comedia</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="mensaje-formulario" class="mensaje-formulario"></p>
+
+        <button type="submit" class="boton-enviar">Enviar propuesta</button>
+      </form>
+
+      <aside class="panel-propuestas">
+        <h2>Propuestas recientes</h2>
+        <p id="texto-vacio" class="meta">Todavía no has enviado ninguna propuesta en esta sesión.</p>
+        <ul id="lista-propuestas" class="lista-propuestas"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <p>CinePulse &mdash; Catálogo de cine basado en tendencias de Internet.</p>
+    </div>
+  </footer>
+</body>
+</html>

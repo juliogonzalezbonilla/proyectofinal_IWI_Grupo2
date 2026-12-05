@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "titulo": "Dune: Parte Dos",
+    "anio": 2024,
+    "genero": "Ciencia Ficción",
+    "director": "Denis Villeneuve",
+    "duracion": "166 min",
+    "puntuacion": 8.6,
+    "poster": "img/dune_2.jpg",
+    "sinopsis": "Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia."
+  },
+  {
+    "id": 2,
+    "titulo": "Interstellar",
+    "anio": 2014,
+    "genero": "Ciencia Ficción",
+    "director": "Christopher Nolan",
+    "duracion": "169 min",
+    "puntuacion": 8.7,
+    "poster": "img/interstellar.jpg",
+    "sinopsis": "Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para intentar asegurar la supervivencia de la humanidad."
+  },
+  {
+    "id": 3,
+    "titulo": "Oppenheimer",
+    "anio": 2023,
+    "genero": "Drama",
+    "director": "Christopher Nolan",
+    "duracion": "180 min",
+    "puntuacion": 8.3,
+    "poster": "img/oppenheimer.jpg",
+    "sinopsis": "La historia del físico J. Robert Oppenheimer y su papel en el desarrollo de la bomba atómica durante la Segunda Guerra Mundial."
+  },
+  {
+    "id": 4,
+    "titulo": "Spider-Man: Cruzando el Multiverso",
+    "anio": 2023,
+    "genero": "Animación",
+    "director": "Joaquim Dos Santos",
+    "duracion": "140 min",
+    "puntuacion": 8.6,
+    "poster": "img/spiderman_ac_multi.jpg",
+    "sinopsis": "Miles Morales se embarca en una aventura a través del multiverso junto a Gwen Stacy y un nuevo equipo de Spider-Personas."
+  }
+]
