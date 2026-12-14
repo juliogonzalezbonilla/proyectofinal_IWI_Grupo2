@@ -8,9 +8,9 @@ const listaPropuestas = document.querySelector("#lista-propuestas");
 const textoVacio = document.querySelector("#texto-vacio");
 
 const anioActual = new Date().getFullYear();
-campoAnio.max = anioActual; // el límite del HTML se actualiza solo cada año
+campoAnio.max = anioActual;
 
-const titulosPropuestos = []; // títulos (en minúscula) enviados en esta sesión
+const titulosPropuestos = [];
 
 function mostrarMensaje(texto, tipo) {
   mensajeFormulario.textContent = texto;
@@ -33,7 +33,6 @@ function agregarPropuesta(titulo, anio, genero) {
   textoVacio.hidden = true;
 }
 
-// ¿Está ya esa película en el catálogo? Se pregunta al mismo JSON con fetch
 async function existeEnCatalogo(titulo) {
   const respuesta = await fetch("datos/peliculas.json");
 
@@ -55,8 +54,6 @@ async function existeEnCatalogo(titulo) {
 formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
-  // El HTML ya valida (required, min, max), pero se vuelve a comprobar en JS:
-  // el cliente se puede saltar, y un "   " (solo espacios) pasa el required.
   const titulo = campoTitulo.value.trim();
   const anio = Number(campoAnio.value);
   const genero = campoGenero.value;
@@ -76,7 +73,7 @@ formulario.addEventListener("submit", async (evento) => {
     return;
   }
 
-  botonEnviar.disabled = true; // evita enviar dos veces mientras se comprueba
+  botonEnviar.disabled = true;
 
   try {
     if (await existeEnCatalogo(titulo)) {
@@ -88,7 +85,6 @@ formulario.addEventListener("submit", async (evento) => {
     agregarPropuesta(titulo, anio, genero);
     mostrarMensaje(`Propuesta "${titulo}" registrada correctamente.`, "exito");
 
-    // Vacía los campos
     campoTitulo.value = "";
     campoAnio.value = "";
     campoGenero.value = "";
@@ -96,6 +92,6 @@ formulario.addEventListener("submit", async (evento) => {
     mostrarMensaje("No se pudo comprobar el catálogo. Inténtalo de nuevo.", "error");
     console.log(error);
   } finally {
-    botonEnviar.disabled = false; // se ejecuta siempre, haya ido bien o mal
+    botonEnviar.disabled = false;
   }
 });

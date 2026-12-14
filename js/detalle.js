@@ -1,6 +1,5 @@
 const contenedorDetalle = document.querySelector("#detalle-pelicula");
 
-// Crea un elemento con su texto y lo mete dentro de "padre"
 function crearTexto(etiqueta, texto, padre) {
   const elemento = document.createElement(etiqueta);
   elemento.textContent = texto;
@@ -8,7 +7,6 @@ function crearTexto(etiqueta, texto, padre) {
   return elemento;
 }
 
-// Crea un título y debajo una lista con cada elemento del array
 function crearLista(titulo, elementos, padre) {
   crearTexto("h2", titulo, padre);
   const lista = document.createElement("ul");
@@ -26,7 +24,6 @@ function mostrarMensaje(texto) {
   mensaje.setAttribute("class", "mensaje-estado");
 }
 
-// Muestra hasta 4 películas del mismo género (usa el mismo JSON, sin pedir nada más)
 function mostrarRelacionadas(pelicula, todas) {
   const relacionadas = [];
 
@@ -114,9 +111,8 @@ function mostrarDetalle(pelicula, todas) {
 }
 
 async function cargarDetalle() {
-  // Lee el ?id= de la dirección de la página
   const parametros = new URLSearchParams(location.search);
-  const idPedido = parametros.get("id"); // es un texto
+  const idPedido = parametros.get("id");
 
   if (!idPedido) {
     mostrarMensaje("No se ha especificado ninguna película.");
@@ -133,7 +129,6 @@ async function cargarDetalle() {
     const peliculas = await respuesta.json();
 
     for (const pelicula of peliculas) {
-      // `${pelicula.id}` convierte el número en texto para poder comparar
       if (`${pelicula.id}` === idPedido) {
         document.querySelector("title").textContent = `${pelicula.titulo} | CinePulse`;
         mostrarDetalle(pelicula, peliculas);

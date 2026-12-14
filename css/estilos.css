@@ -1,4 +1,4 @@
-/* ===== Variables: una sola fuente de verdad para colores y espacios ===== */
+/* Variables comunes */
 :root {
   --fondo: #0f1115;
   --superficie: #181c24;
@@ -11,14 +11,10 @@
   --sombra: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Estilos generales */
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background-color: var(--fondo);
-  /* Brillo dorado suave arriba a la izquierda, a todo el ancho de la ventana */
-  background-image: radial-gradient(ellipse 70% 380px at 20% 0, rgba(229, 169, 60, 0.12), transparent);
-  background-repeat: no-repeat;
   color: var(--texto);
   line-height: 1.5;
 }
@@ -29,107 +25,35 @@ body {
   margin: 0 auto;
 }
 
-/* Foco visible al navegar con teclado */
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible,
 input:focus-visible,
 select:focus-visible {
   outline: 3px solid var(--acento);
   outline-offset: 2px;
 }
 
-/* Cabecera y navegación */
 .cabecera {
   background-color: var(--superficie);
   border-bottom: 1px solid var(--borde);
   padding: 16px 0;
 }
 
-.barra-novedades {
-  padding: 3px 0;
-  background-color: var(--acento);
-  color: #111111;
-  text-align: center;
-  font-weight: bold;
-}
-
-.barra-novedades .contenedor {
-  width: 100%;
-  max-width: none;
-  padding: 0 8px;
-  box-sizing: border-box;
-}
-
-.barra-novedades p {
-  margin: 0;
-  width: 100%;
-  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
-  font-size: clamp(11px, 3.1vw, 16px);
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
 .cabecera-contenido {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-}
-
-.menu-principal {
-  position: relative;
-  justify-self: start;
-}
-
-.boton-menu {
-  box-sizing: border-box;
-  display: flex;
-  width: 42px;
-  height: 42px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  padding: 9px;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  background-color: var(--fondo);
-  cursor: pointer;
-  list-style: none;
-}
-
-.boton-menu::-webkit-details-marker {
-  display: none;
-}
-
-.boton-menu::marker {
-  content: "";
-}
-
-.boton-menu:hover {
-  border-color: var(--acento);
-}
-
-.boton-menu span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  border-radius: 2px;
-  background-color: var(--texto);
+  gap: 24px;
 }
 
 .marca {
   display: flex;
   align-items: center;
-  justify-self: center;
   gap: 8px;
   font-size: 22px;
   font-weight: bold;
   color: var(--acento);
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .marca-icono {
@@ -140,22 +64,9 @@ select:focus-visible {
 
 .navegacion {
   display: flex;
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 0;
-  z-index: 2;
-  min-width: 220px;
-  flex-direction: column;
-  gap: 0;
-  padding: 8px;
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  background-color: var(--superficie);
-  box-shadow: var(--sombra);
-}
-
-.menu-principal:not([open]) .navegacion {
-  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
 }
 
 .navegacion a {
@@ -163,8 +74,7 @@ select:focus-visible {
   color: var(--texto-suave);
   text-decoration: none;
   font-weight: bold;
-  padding: 10px 12px;
-  border-left: 2px solid transparent;
+  padding: 8px 0;
 }
 
 .navegacion a:hover,
@@ -173,108 +83,9 @@ select:focus-visible {
 }
 
 .navegacion a.activo {
-  border-left-color: var(--acento);
+  border-bottom-color: var(--acento);
 }
 
-.menu-usuario {
-  position: relative;
-  justify-self: end;
-}
-
-.boton-usuario {
-  box-sizing: border-box;
-  display: flex;
-  width: 42px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  background-color: var(--fondo);
-  cursor: pointer;
-  list-style: none;
-}
-
-.boton-usuario::-webkit-details-marker {
-  display: none;
-}
-
-.boton-usuario::marker {
-  content: "";
-}
-
-.boton-usuario:hover {
-  border-color: var(--acento);
-}
-
-.icono-usuario {
-  position: relative;
-  display: block;
-  width: 22px;
-  height: 22px;
-  color: var(--texto);
-}
-
-.usuario-cabeza {
-  position: absolute;
-  top: 1px;
-  left: 8px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: currentColor;
-}
-
-.usuario-cuerpo {
-  position: absolute;
-  bottom: 1px;
-  left: 3px;
-  width: 17px;
-  height: 10px;
-  border-radius: 9px 9px 4px 4px;
-  background-color: currentColor;
-}
-
-.opciones-usuario {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  z-index: 2;
-  display: flex;
-  min-width: 180px;
-  flex-direction: column;
-  gap: 0;
-  padding: 8px;
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  background-color: var(--superficie);
-  box-shadow: var(--sombra);
-}
-
-.menu-usuario:not([open]) .opciones-usuario {
-  display: none;
-}
-
-.opciones-usuario button {
-  display: block;
-  width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  border-left: 2px solid transparent;
-  background-color: transparent;
-  color: var(--texto-suave);
-  font: inherit;
-  font-weight: bold;
-  text-align: left;
-  cursor: pointer;
-}
-
-.opciones-usuario button:hover {
-  border-left-color: var(--acento);
-  color: var(--texto);
-}
-
-/* Introducción */
 .intro {
   padding: 48px 0 28px;
 }
@@ -291,7 +102,6 @@ h1 {
   max-width: 640px;
 }
 
-/* Buscador, orden y filtro por géneros */
 .controles {
   display: flex;
   flex-direction: column;
@@ -337,7 +147,6 @@ h1 {
   height: 45px;
 }
 
-/* Chips de género: radios reales (accesibles con teclado) que parecen botones */
 .filtro-generos {
   border: none;
   margin: 0;
@@ -395,7 +204,6 @@ h1 {
   margin: 0 0 12px;
 }
 
-/* Cuadrícula y tarjetas */
 .cuadricula-peliculas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -419,7 +227,6 @@ h1 {
   border-color: var(--acento);
 }
 
-/* Todos los pósters con la misma proporción: tarjetas alineadas */
 .tarjeta-poster {
   position: relative;
   display: block;
@@ -461,7 +268,6 @@ h1 {
   padding: 16px;
 }
 
-/* Título máximo en 2 líneas, y siempre con la misma altura reservada */
 .tarjeta-cuerpo h2 {
   font-size: 17px;
   line-height: 1.3;
@@ -519,7 +325,6 @@ h1 {
   grid-column: 1 / -1;
 }
 
-/* Pie de página */
 .pie-pagina {
   border-top: 1px solid var(--borde);
   padding: 16px 0;
@@ -532,28 +337,6 @@ h1 {
   margin: 0;
 }
 
-.botones-pie {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.botones-pie button {
-  padding: 0 6px;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-  color: var(--texto-suave);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: default;
-}
-
-/* Página de detalle */
 .enlace-volver {
   display: inline-block;
   margin: 32px 0 24px;
@@ -614,7 +397,6 @@ h1 {
   font-weight: bold;
 }
 
-/* Películas relacionadas */
 .relacionadas {
   margin-bottom: 56px;
 }
@@ -653,7 +435,6 @@ h1 {
   border-color: var(--acento);
 }
 
-/* Página de propuestas */
 .layout-sugerencias {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -739,7 +520,6 @@ h1 {
   margin: 6px 0 0;
 }
 
-/* Pantallas medianas y tablets */
 @media screen and (max-width: 780px) {
   .fila-controles,
   .ficha-detalle,
@@ -753,20 +533,27 @@ h1 {
   }
 }
 
-/* Móviles */
 @media screen and (max-width: 480px) {
   .cabecera-contenido {
-    gap: 4px;
+    gap: 12px;
   }
 
   .marca {
     gap: 5px;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .marca-icono {
     width: 26px;
     height: 26px;
+  }
+
+  .navegacion {
+    gap: 12px;
+  }
+
+  .navegacion a {
+    font-size: 13px;
   }
 
   .cuadricula-peliculas {

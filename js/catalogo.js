@@ -8,7 +8,6 @@ const contadorResultados = document.querySelector("#contador-resultados");
 let peliculas = [];
 let generoElegido = "todos";
 
-// Pide el JSON y, si todo va bien, pinta el catálogo
 async function cargarPeliculas() {
   try {
     const respuesta = await fetch("datos/peliculas.json");
@@ -26,8 +25,6 @@ async function cargarPeliculas() {
   }
 }
 
-// Crea un "chip" de género: un radio (con su label) que se ve como un botón.
-// Todos comparten name="genero", así que solo se puede elegir uno.
 function crearChip(genero, texto, indice, marcado) {
   const radio = document.createElement("input");
   radio.setAttribute("type", "radio");
@@ -49,7 +46,6 @@ function crearChip(genero, texto, indice, marcado) {
   chipsGeneros.appendChild(etiqueta);
 }
 
-// Un chip "Todos" y uno por cada género (sin repetir)
 function cargarGeneros() {
   const generos = [];
   crearChip("todos", "Todos", 0, true);
@@ -71,7 +67,7 @@ function cargarGeneros() {
 }
 
 function mostrarEstado(texto) {
-  listaPeliculas.textContent = ""; // vacía la lista
+  listaPeliculas.textContent = "";
 
   const mensaje = document.createElement("p");
   mensaje.setAttribute("class", "mensaje-estado");
@@ -79,16 +75,14 @@ function mostrarEstado(texto) {
   listaPeliculas.appendChild(mensaje);
 }
 
-// Crea los elementos de una película
 function crearTarjeta(pelicula) {
   const tarjeta = document.createElement("article");
   tarjeta.setAttribute("class", "tarjeta-pelicula");
 
-  // El póster va dentro de un enlace con proporción fija (se controla desde el CSS)
   const enlacePoster = document.createElement("a");
   enlacePoster.href = `detalle.html?id=${pelicula.id}`;
   enlacePoster.setAttribute("class", "tarjeta-poster");
-  enlacePoster.setAttribute("tabindex", "-1"); // el botón "Ver ficha" ya es el enlace con teclado
+  enlacePoster.setAttribute("tabindex", "-1");
 
   const poster = document.createElement("img");
   poster.src = pelicula.poster;
@@ -107,7 +101,7 @@ function crearTarjeta(pelicula) {
 
   const titulo = document.createElement("h2");
   titulo.textContent = pelicula.titulo;
-  titulo.setAttribute("title", pelicula.titulo); // título completo al pasar el ratón
+  titulo.setAttribute("title", pelicula.titulo);
 
   const datos = document.createElement("p");
   datos.setAttribute("class", "meta");
@@ -142,7 +136,6 @@ function mostrarPeliculas(lista) {
   }
 }
 
-// Ordena la lista ya filtrada según la opción elegida en el <select>
 function ordenar(lista, criterio) {
   if (criterio === "puntuacion") {
     lista.sort((a, b) => b.puntuacion - a.puntuacion);
@@ -153,10 +146,8 @@ function ordenar(lista, criterio) {
   } else if (criterio === "titulo") {
     lista.sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
   }
-  // "original": se deja como viene en el JSON
 }
 
-// input → update → render: leemos los controles, calculamos la lista y la pintamos
 function aplicarFiltros() {
   const texto = buscador.value.trim().toLowerCase();
   const filtradas = [];
@@ -174,7 +165,6 @@ function aplicarFiltros() {
   mostrarPeliculas(filtradas);
 }
 
-// Al pulsar Enter en el buscador no hay que enviar ni recargar nada
 controles.addEventListener("submit", (evento) => {
   evento.preventDefault();
 });
