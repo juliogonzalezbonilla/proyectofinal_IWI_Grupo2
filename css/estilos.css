@@ -83,7 +83,7 @@ select:focus-visible {
 }
 
 .navegacion a.activo {
-  border-bottom-color: var(--acento);
+  border-bottom: 4px solid var(--acento);
 }
 
 .intro {
